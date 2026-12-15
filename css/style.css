@@ -55,38 +55,38 @@
   font-display: swap;
 }
 
-/* Import oficial de Nunito Sans, Nunito y Caveat (Writeline fallback) desde Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Nunito+Sans:wght@400;600;700;800;900&family=Nunito:wght@400;500;600;700;800;900&display=swap');
+/* Import oficial de Nunito y Caveat desde Google Fonts (soporte completo de tildes y ñ) */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap');
 
-/* --- 2. VARIABLES & TOKENS (Manual de Identidad Visual HSL) --- */
+/* --- 2. VARIABLES & TOKENS (Paleta Institucional de Azules/Verde-Azules HSL) --- */
 :root {
-  --font-main: 'Nunito Sans', 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-script: 'Writeline', 'Caveat', 'Dancing Script', cursive, Georgia, serif;
+  --font-main: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-script: 'Caveat', cursive, Georgia, serif;
 
-  /* Fondos limpios del Manual y Social Media (#ffffff + aqua suave) */
+  /* Fondos limpios */
   --bg-canvas: #FFFFFF;
   --bg-surface: #FFFFFF;
-  --bg-surface-alt: #F3F9FB;
+  --bg-surface-alt: #F2F8FA;
 
-  /* Colores Corporativos Principales (Manual.pdf pp. 3-4) */
-  --color-dark: #1e566a;          /* Deep Teal corporativo */
+  /* Tres Azules/Verde-Azules Institucionales del Manual */
+  --color-dark: #1e566a;          /* Azul Teal Profundo */
   --color-dark-deep: #153f4e;
-  --color-body: #325861;
-  --color-muted: #5e7f88;
+  --color-body: #2f5560;
+  --color-muted: #5c7d87;
 
-  --accent-teal: #3f8492;         /* Medium Teal corporativo */
-  --accent-cyan: #65aebd;         /* Soft Aqua corporativo */
-  --accent-sky: #68b0ce;          /* Sky Blue corporativo */
-  --accent-cyan-light: #e3f4f8;
+  --accent-teal: #3f8492;         /* Azul Teal Medio */
+  --accent-cyan: #65aebd;         /* Azul Aqua Suave */
+  --accent-sky: #68b0ce;          /* Azul Cielo Institucional */
+  --accent-cyan-light: #e2f3f7;
 
-  /* Colores Secundarios / Complementarios (Manual.pdf p. 9) */
-  --accent-pink: #fc7723;         /* Naranja vibrante secundario */
-  --accent-orange: #fc7723;
-  --accent-yellow: #fccd23;       /* Amarillo cálido secundario */
-  --accent-purple: #847cee;       /* Lavanda / Morado suave secundario */
-  --accent-peach: #fff3e8;
+  /* Acentos secundarios en la misma gama institucional (sin exceso de naranja) */
+  --accent-pink: #3f8492;
+  --accent-orange: #3f8492;
+  --accent-yellow: #65aebd;
+  --accent-purple: #1e566a;
+  --accent-peach: #e8f5f8;
 
-  --hsl-gradient: linear-gradient(135deg, #1e566a 0%, #3f8492 48%, #65aebd 100%);
+  --hsl-gradient: linear-gradient(135deg, #1e566a 0%, #3f8492 50%, #65aebd 100%);
   --border-subtle: rgba(30, 86, 106, 0.12);
   --shadow-card: 0 16px 48px rgba(30, 86, 106, 0.08);
   --shadow-float: 0 12px 36px rgba(30, 86, 106, 0.14);
@@ -313,16 +313,18 @@ h1, h2, h3, h4, h5, h6 {
   transition: 0s;
 }
 
+.btn-primary,
 .btn-pink {
-  background-color: var(--accent-orange);
+  background-color: var(--color-dark);
   color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(252, 119, 35, 0.28);
+  box-shadow: 0 6px 18px rgba(30, 86, 106, 0.25);
 }
 
+.btn-primary:hover,
 .btn-pink:hover {
-  background-color: #e06214;
+  background-color: var(--accent-teal);
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(252, 119, 35, 0.38);
+  box-shadow: 0 12px 28px rgba(63, 132, 146, 0.34);
 }
 
 .btn-teal {
@@ -2896,4 +2898,198 @@ html[data-font-size="larger"] {
 /* Footer con gradiente corporativo profundo */
 .site-footer {
   background: linear-gradient(165deg, #1e566a 0%, #153f4e 100%);
+}
+
+/* ==========================================================================
+   NUEVOS COMPONENTES SIMPLIFICADOS (Servicios, Mapa Visual y Contacto Permanente)
+   ========================================================================== */
+.color-badge-card.card-teal-deep {
+  background: linear-gradient(135deg, #1e566a 0%, #2c6d7e 100%);
+}
+
+.services-clean-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.service-card-item {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 26px 26px 26px 6px;
+  padding: 28px 24px;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+}
+
+.service-card-item:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-cyan);
+  box-shadow: var(--shadow-float);
+}
+
+.service-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--accent-cyan-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.service-card-item h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--color-dark);
+}
+
+.service-card-item p {
+  font-size: 0.96rem;
+  color: var(--color-body);
+  line-height: 1.55;
+}
+
+/* Mapa visual de ubicación */
+.location-map-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.location-map-frame {
+  border-radius: 28px 28px 28px 6px;
+  overflow: hidden;
+  min-height: 360px;
+  border: 2px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  background: var(--accent-cyan-light);
+}
+
+.location-map-frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+  display: block;
+}
+
+.location-info-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 28px 28px 6px 28px;
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.location-info-card h3 {
+  font-size: 1.45rem;
+  color: var(--color-dark);
+}
+
+.location-info-card p {
+  color: var(--color-body);
+  line-height: 1.6;
+}
+
+.location-highlights-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--color-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Canales de contacto en sección Contacto */
+.contact-channel-pill {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  background: var(--bg-surface-alt);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-subtle);
+  transition: transform 0.25s ease;
+}
+
+.contact-channel-pill:hover {
+  transform: translateY(-2px);
+}
+
+.contact-channel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-cyan-light);
+  color: var(--color-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-channel-icon.secondary {
+  background: var(--accent-teal);
+  color: #FFFFFF;
+}
+
+/* Dock flotante permanente de Contacto y WhatsApp */
+.floating-contact-dock {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 950;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.floating-contact-pill {
+  background: var(--color-dark);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 10px 24px rgba(30, 86, 106, 0.28);
+  transition: var(--transition);
+}
+
+.floating-contact-pill:hover {
+  background: var(--accent-teal);
+  transform: translateY(-2px);
+}
+
+.floating-contact-dock .discreet-whatsapp-btn {
+  position: static;
+}
+
+@media (max-width: 960px) {
+  .services-clean-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .location-map-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-clean-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-contact-pill {
+    display: none;
+  }
 }

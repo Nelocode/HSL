@@ -1,16 +1,11 @@
 /**
- * Hogar San Lucas (HSL) - Master Logic
- * Features:
- * - Menú responsive adaptable y fluido
+ * HOGAR San Lucas (HSL) - Master Logic
+ * - Menú responsive adaptable y accesible
  * - Herramienta de accesibilidad rápida (A- / A / A+)
- * - Cotizador interactivo en 3 pasos con cálculo estimado y envío WhatsApp
- * - Ubicación privilegiada interactiva en Medellín con trazado vectorial SVG y cálculo de tiempos
- * - Agendador de visitas en vivo con calendario interactivo y franjas horarias
- * - Filtros de instalaciones
- * - Flashcard interactivo: 5 preguntas
  * - Scroll Reveal con IntersectionObserver
- * - Parallax sutil hero y contenedores
- * - Botón discreto de WhatsApp y formularios con notificaciones toast
+ * - Parallax sutil en Hero
+ * - Filtros interactivos de instalaciones
+ * - Formularios de agendamiento rápido con notificaciones toast
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -138,300 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 5. UBICACIÓN PRIVILEGIADA EN MEDELLÍN (TARJETAS CON TIEMPOS)
-  // =========================================================================
-  const travelTimes = {
-    car: {
-      tesoro: '12 min',
-      santafe: '15 min',
-      clinicas: '14 min',
-      pablo: '22 min',
-      aeropuerto: '35 min'
-    },
-    ambulance: {
-      tesoro: '8 min',
-      santafe: '11 min',
-      clinicas: '9 min',
-      pablo: '15 min',
-      aeropuerto: '25 min'
-    }
-  };
-
-  let currentMapMode = 'car';
-
-  const updateMapTimes = () => {
-    const times = travelTimes[currentMapMode];
-    for (const [hub, time] of Object.entries(times)) {
-      const pill = document.getElementById(`time-${hub}`);
-      if (pill) pill.textContent = time;
-    }
-  };
-
-  // Clic en tarjetas para estado activo visual
-  document.querySelectorAll('.route-hub-card').forEach(card => {
-    card.addEventListener('click', () => {
-      document.querySelectorAll('.route-hub-card').forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
-    });
-  });
-
-  // Conmutador de Modo (Automóvil vs Ambulancia)
-  document.querySelectorAll('.mode-pill-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.mode-pill-btn').forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-checked', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-checked', 'true');
-      currentMapMode = btn.dataset.mode;
-      updateMapTimes();
-    });
-  });
-
-  updateMapTimes();
-
-  // =========================================================================
-  // 6. COTIZADOR / ASESOR INTERACTIVO EN 3 PASOS (WIZARD)
-  // =========================================================================
-  const wizardState = {
-    autonomia: 'independiente',
-    modalidad: 'permanente',
-    habitacion: 'suite_privada'
-  };
-
-  const labelsMap = {
-    autonomia: {
-      independiente: 'Autónomo / Activo',
-      asistencia_moderada: 'Asistencia Moderada',
-      cuidado_integral: 'Cuidado Integral 24/7'
-    },
-    modalidad: {
-      permanente: 'Residencia Permanente',
-      centro_dia: 'Club Centro Día Senior',
-      temporal: 'Estancia Temporal / Respiro'
-    },
-    habitacion: {
-      suite_privada: 'Suite Privada con Balcón',
-      individual_estandar: 'Habitación Individual Estándar',
-      compartida_doble: 'Habitación Compartida (2 camas)'
-    }
-  };
-
-  document.querySelectorAll('.wizard-option-card').forEach(card => {
-    card.addEventListener('click', () => {
-      const field = card.dataset.field;
-      const value = card.dataset.value;
-      if (!field || !value) return;
-
-      wizardState[field] = value;
-
-      const parentGrid = card.closest('.wizard-options-grid');
-      parentGrid.querySelectorAll('.wizard-option-card').forEach(c => {
-        c.classList.remove('selected');
-        const pill = c.querySelector('.wizard-select-pill');
-        if (pill) pill.textContent = 'Seleccionar';
-      });
-
-      card.classList.add('selected');
-      const activePill = card.querySelector('.wizard-select-pill');
-      if (activePill) activePill.textContent = 'Seleccionado';
-    });
-  });
-
-  const switchWizardStep = (stepNumber) => {
-    document.querySelectorAll('.wizard-step-tab').forEach(tab => {
-      const tabStep = parseInt(tab.dataset.step);
-      tab.classList.remove('active');
-      if (tabStep === stepNumber) {
-        tab.classList.add('active');
-      } else if (tabStep < stepNumber) {
-        tab.classList.add('completed');
-      }
-    });
-
-    document.querySelectorAll('.wizard-panel').forEach(panel => panel.classList.remove('active'));
-    const targetPanel = document.getElementById(`wizardPanel${stepNumber}`);
-    if (targetPanel) targetPanel.classList.add('active');
-  };
-
-  document.querySelectorAll('.wizard-step-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      const step = parseInt(tab.dataset.step);
-      switchWizardStep(step);
-    });
-  });
-
-  document.querySelectorAll('.btn-wizard-next, .btn-outline-back').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetStep = parseInt(btn.dataset.goto);
-      if (targetStep) switchWizardStep(targetStep);
-    });
-  });
-
-  const btnCalculatePlan = document.getElementById('btnCalculatePlan');
-  const wizardPanelResult = document.getElementById('wizardPanelResult');
-  const resultPlanTitle = document.getElementById('resultPlanTitle');
-  const resultPlanDesc = document.getElementById('resultPlanDesc');
-  const btnSendQuoteWhatsapp = document.getElementById('btnSendQuoteWhatsapp');
-  const btnRestartWizard = document.getElementById('btnRestartWizard');
-
-  if (btnCalculatePlan) {
-    btnCalculatePlan.addEventListener('click', () => {
-      document.querySelectorAll('.wizard-panel').forEach(p => p.classList.remove('active'));
-      if (wizardPanelResult) wizardPanelResult.classList.add('active');
-
-      const autText = labelsMap.autonomia[wizardState.autonomia];
-      const modText = labelsMap.modalidad[wizardState.modalidad];
-      const habText = labelsMap.habitacion[wizardState.habitacion];
-
-      let title = 'Plan Residencia Plena & Afecto';
-      let desc = 'Combinación óptima entre suite privada y acompañamiento de salud continuo.';
-
-      if (wizardState.modalidad === 'centro_dia') {
-        title = 'Plan Club Senior Centro Día';
-        desc = 'Jornada diurna con estimulación neurocognitiva, almuerzo gourmet y tardes de sol.';
-      } else if (wizardState.modalidad === 'temporal') {
-        title = 'Plan Recuperación & Descanso Temporal';
-        desc = 'Cuidado médico integral para post-operatorios o respiro familiar con estadía flexible.';
-      } else if (wizardState.autonomia === 'cuidado_integral') {
-        title = 'Plan Cuidado Especializado 24/7';
-        desc = 'Máximo soporte de enfermería permanente, protocolos clínicos y calidez de hogar.';
-      }
-
-      if (resultPlanTitle) resultPlanTitle.textContent = title;
-      if (resultPlanDesc) resultPlanDesc.textContent = desc;
-
-      if (btnSendQuoteWhatsapp) {
-        const textMsg = encodeURIComponent(
-          `¡Hola Hogar San Lucas! 🌿 Realicé la cotización en su web y me gustaría recibir la propuesta formal para:\n` +
-          `• Nivel de autonomía: ${autText}\n` +
-          `• Modalidad: ${modText}\n` +
-          `• Habitación elegida: ${habText}\n` +
-          `¿Podrían confirmarme tarifas y disponibilidad? Muchas gracias.`
-        );
-        btnSendQuoteWhatsapp.href = `https://wa.me/573000000000?text=${textMsg}`;
-      }
-    });
-  }
-
-  if (btnRestartWizard) {
-    btnRestartWizard.addEventListener('click', () => {
-      switchWizardStep(1);
-    });
-  }
-
-  // =========================================================================
-  // 7. AGENDADOR DE VISITAS EN VIVO (CALENDARIO & HORAS)
-  // =========================================================================
-  const calendarDaysGrid = document.getElementById('calendarDaysGrid');
-  const calMonthLabel = document.getElementById('calMonthLabel');
-  const calPrevMonth = document.getElementById('calPrevMonth');
-  const calNextMonth = document.getElementById('calNextMonth');
-  const ticketDateText = document.getElementById('ticketDateText');
-  const ticketTimeText = document.getElementById('ticketTimeText');
-  const btnConfirmScheduledVisit = document.getElementById('btnConfirmScheduledVisit');
-
-  const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-  let currentCalDate = new Date();
-  let selectedCalDay = currentCalDate.getDate() + 1;
-  let selectedTimeSlot = '09:30 AM';
-
-  const renderCalendar = () => {
-    if (!calendarDaysGrid || !calMonthLabel) return;
-    const year = currentCalDate.getFullYear();
-    const month = currentCalDate.getMonth();
-
-    calMonthLabel.textContent = `${months[month]} ${year}`;
-    calendarDaysGrid.innerHTML = '';
-
-    const firstDayIndex = new Date(year, month, 1).getDay();
-    const adjustedFirstDay = firstDayIndex === 0 ? 6 : firstDayIndex - 1;
-    const totalDaysInMonth = new Date(year, month + 1, 0).getDate();
-
-    for (let i = 0; i < adjustedFirstDay; i++) {
-      const emptyDiv = document.createElement('div');
-      emptyDiv.className = 'calendar-day-btn empty';
-      calendarDaysGrid.appendChild(emptyDiv);
-    }
-
-    for (let d = 1; d <= totalDaysInMonth; d++) {
-      const dayBtn = document.createElement('button');
-      dayBtn.type = 'button';
-      dayBtn.className = 'calendar-day-btn has-slot';
-      dayBtn.textContent = d;
-
-      if (d === selectedCalDay) {
-        dayBtn.classList.add('selected');
-      }
-
-      dayBtn.addEventListener('click', () => {
-        calendarDaysGrid.querySelectorAll('.calendar-day-btn').forEach(b => b.classList.remove('selected'));
-        dayBtn.classList.add('selected');
-        selectedCalDay = d;
-
-        const dayName = new Date(year, month, d).toLocaleDateString('es-CO', { weekday: 'long' });
-        const capitalized = dayName.charAt(0).toUpperCase() + dayName.slice(1);
-        if (ticketDateText) {
-          ticketDateText.textContent = `${capitalized} ${d} de ${months[month]}`;
-        }
-      });
-
-      calendarDaysGrid.appendChild(dayBtn);
-    }
-
-    const initialDayName = new Date(year, month, selectedCalDay).toLocaleDateString('es-CO', { weekday: 'long' });
-    const capInit = initialDayName.charAt(0).toUpperCase() + initialDayName.slice(1);
-    if (ticketDateText) {
-      ticketDateText.textContent = `${capInit} ${selectedCalDay} de ${months[month]}`;
-    }
-  };
-
-  if (calPrevMonth) {
-    calPrevMonth.addEventListener('click', () => {
-      currentCalDate.setMonth(currentCalDate.getMonth() - 1);
-      renderCalendar();
-    });
-  }
-
-  if (calNextMonth) {
-    calNextMonth.addEventListener('click', () => {
-      currentCalDate.setMonth(currentCalDate.getMonth() + 1);
-      renderCalendar();
-    });
-  }
-
-  renderCalendar();
-
-  document.querySelectorAll('.time-slot-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.time-slot-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedTimeSlot = btn.dataset.slot;
-      if (ticketTimeText) ticketTimeText.textContent = selectedTimeSlot;
-    });
-  });
-
-  if (btnConfirmScheduledVisit) {
-    btnConfirmScheduledVisit.addEventListener('click', () => {
-      const dateStr = ticketDateText ? ticketDateText.textContent : 'Próximamente';
-      const modality = document.querySelector('input[name="visitType"]:checked')?.value === 'virtual'
-        ? 'Videollamada Informativa'
-        : 'Recorrido Presencial con Café en Sede Medellín';
-
-      const msg = encodeURIComponent(
-        `¡Hola Hogar San Lucas! 🌿 Deseo confirmar una visita guiada:\n` +
-        `• Fecha elegida: ${dateStr}\n` +
-        `• Franja horaria: ${selectedTimeSlot}\n` +
-        `• Modalidad: ${modality}\n` +
-        `Por favor confírmenme el agendamiento. ¡Gracias!`
-      );
-      window.open(`https://wa.me/573000000000?text=${msg}`, '_blank');
-    });
-  }
-
-  // =========================================================================
-  // 8. FILTROS DE INSTALACIONES
+  // 5. FILTROS INTERACTIVOS DE INSTALACIONES
   // =========================================================================
   const filterBtns = document.querySelectorAll('.filter-pill-btn');
   const facilityCards = document.querySelectorAll('.facility-card-item');
@@ -446,70 +148,23 @@ document.addEventListener('DOMContentLoaded', () => {
         const cat = card.dataset.category;
         if (filter === 'all' || cat === filter) {
           card.style.display = 'flex';
-          setTimeout(() => card.style.opacity = '1', 50);
+          setTimeout(() => { card.style.opacity = '1'; }, 50);
         } else {
           card.style.opacity = '0';
-          setTimeout(() => card.style.display = 'none', 250);
+          setTimeout(() => { card.style.display = 'none'; }, 250);
         }
       });
     });
   });
 
   // =========================================================================
-  // 9. FLASHCARD INTERACTIVO: 5 PREGUNTAS
-  // =========================================================================
-  const questions = [
-    '«¿Cuál fue tu primer trabajo y qué aprendiste de esa experiencia?»',
-    '«¿Cómo conociste a tu gran amor?»',
-    '«¿Qué travesura recuerdas con más gracia de tu infancia?»',
-    '«¿Cuál es el mejor consejo que te dieron en la vida?»',
-    '«¿Qué recuerdo de Medellín o de tu juventud llevas siempre en el corazón?»'
-  ];
-
-  let currentQ = 0;
-  const qTracker = document.getElementById('qTracker');
-  const qContent = document.getElementById('qContent');
-  const btnPrevQ = document.getElementById('btnPrevQ');
-  const btnNextQ = document.getElementById('btnNextQ');
-  const qDotsContainer = document.getElementById('qDotsContainer');
-
-  if (qDotsContainer) {
-    qDotsContainer.innerHTML = questions.map((_, i) => `<span class="q-dot ${i === 0 ? 'active' : ''}"></span>`).join('');
-  }
-
-  const renderQuestion = (index) => {
-    if (!qContent || !qTracker) return;
-    qContent.style.opacity = '0';
-    setTimeout(() => {
-      qContent.textContent = questions[index];
-      qTracker.textContent = `Pregunta ${index + 1} de ${questions.length}`;
-      qContent.style.opacity = '1';
-    }, 150);
-
-    const dots = document.querySelectorAll('.q-dot');
-    dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-  };
-
-  if (btnNextQ) {
-    btnNextQ.addEventListener('click', () => {
-      currentQ = (currentQ + 1) % questions.length;
-      renderQuestion(currentQ);
-    });
-  }
-
-  if (btnPrevQ) {
-    btnPrevQ.addEventListener('click', () => {
-      currentQ = (currentQ - 1 + questions.length) % questions.length;
-      renderQuestion(currentQ);
-    });
-  }
-
-  // =========================================================================
-  // 10. TOAST NOTIFICATIONS & FORMULARIOS
+  // 6. TOAST NOTIFICATIONS & FORMULARIOS DE AGENDAMIENTO RÁPIDO
   // =========================================================================
   const showToast = (message) => {
     const toast = document.createElement('div');
     toast.className = 'toast-alert';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
     toast.textContent = message;
     document.body.appendChild(toast);
     setTimeout(() => toast.classList.add('visible'), 50);
