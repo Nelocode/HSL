@@ -869,7 +869,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .facilities-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 32px;
 }
 
@@ -3075,7 +3075,8 @@ html[data-font-size="larger"] {
 }
 
 @media (max-width: 960px) {
-  .services-clean-grid {
+  .services-clean-grid,
+  .facilities-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -3085,7 +3086,8 @@ html[data-font-size="larger"] {
 }
 
 @media (max-width: 640px) {
-  .services-clean-grid {
+  .services-clean-grid,
+  .facilities-grid {
     grid-template-columns: 1fr;
   }
 
