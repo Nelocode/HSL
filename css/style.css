@@ -675,16 +675,16 @@ h1, h2, h3, h4, h5, h6 {
 /* Tarjetas de color sólidas */
 .partners-colored-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
 }
 
 .color-badge-card {
   border-radius: 20px;
-  padding: 28px 24px;
+  padding: 26px 22px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
   color: #FFFFFF;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   transition: var(--transition);
@@ -707,11 +707,13 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 14px;
 }
 
 .card-circle-icon {
   width: 38px;
   height: 38px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #FFFFFF;
   color: var(--color-dark);
@@ -722,10 +724,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .card-time-label {
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
+  line-height: 1.25;
   text-transform: uppercase;
+  text-align: right;
 }
 
 .color-badge-card p {
@@ -2930,15 +2934,23 @@ html[data-font-size="larger"] {
 }
 
 .service-card-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: var(--accent-cyan-light);
+  width: 56px;
+  height: 56px;
+  border-radius: 18px 18px 18px 6px;
+  background: linear-gradient(135deg, #e2f3f7 0%, #f2f8fa 100%);
+  border: 1.5px solid rgba(63, 132, 146, 0.22);
+  color: var(--color-dark);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  transition: var(--transition);
+}
+
+.service-card-item:hover .service-card-icon {
+  background: var(--hsl-gradient);
+  color: #FFFFFF;
+  border-color: transparent;
 }
 
 .service-card-item h3 {
